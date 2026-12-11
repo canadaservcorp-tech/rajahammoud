@@ -361,7 +361,7 @@ dialog::backdrop{background:rgba(8,5,4,.88)}
         <p class="eyebrow" data-i18n="c.eyebrow">Contact</p>
         <h2 style="font-size:clamp(42px,5vw,68px);margin:10px 0 22px" data-i18n="c.title">Écrivez-moi</h2>
         <p data-i18n="c.p">Pour acquérir une toile, commander une œuvre personnalisée, recevoir les invitations aux vernissages ou proposer une collaboration.</p>
-        <p class="mail">artiste@rajahammoud.com</p>
+        <p class="mail"><a href="mailto:artiste@rajahammoud.com" style="color:inherit">artiste@rajahammoud.com</a></p>
         <p data-i18n="c.note">Atelier à Montréal, visites sur rendez-vous.</p>
       </div>
       <form id="form" novalidate>
@@ -477,13 +477,15 @@ dialog::backdrop{background:rgba(8,5,4,.88)}
     "foot":"All rights reserved. The works may not be reproduced without permission.",
     "lb.tech":"Medium","lb.size":"Size","lb.year":"Year","lb.status":"Status","lb.ask":"Ask about this painting",
     "st.vendu":"Sold","st.collection":"Private collection","st.avail":"Ask about availability",
-    "ok":"Mock-up: this form will be connected to the artist's email. Nothing was sent.",
+    "ok":"Your email app is opening with the message ready: just click Send. If nothing opens, write to artiste@rajahammoud.com.",
+    "mailfrom":"From",
     "err":"Please enter your name and a valid email.",
     "askmsg":"Hello, I am interested in the painting “{t}”. Is it available?"
   };
   var FR_EXTRA = {
     "st.vendu":"Vendue","st.collection":"Collection privée","st.avail":"Renseignez-vous",
-    "ok":"Maquette : ce formulaire sera relié au courriel de l'artiste. Aucun message n'a été envoyé.",
+    "ok":"Votre logiciel de courriel s'ouvre avec le message prêt : il ne reste qu'à cliquer sur Envoyer. Si rien ne s'ouvre, écrivez à artiste@rajahammoud.com.",
+    "mailfrom":"De",
     "err":"Veuillez indiquer votre nom et un courriel valide.",
     "askmsg":"Bonjour, je m'intéresse à l'œuvre « {t} ». Est-elle disponible ?"
   };
@@ -577,12 +579,16 @@ dialog::backdrop{background:rgba(8,5,4,.88)}
     document.getElementById("contact").scrollIntoView();document.getElementById("f-name").focus();
   });
 
-  /* contact (mock) */
+  /* contact : ouvre le courriel du visiteur, pré-rempli vers artiste@rajahammoud.com */
   document.getElementById("form").addEventListener("submit",function(e){
     e.preventDefault();
     var out=document.getElementById("form-out");
     var n=document.getElementById("f-name").value.trim(),em=document.getElementById("f-email").value.trim();
     if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){out.className="msg-err";out.textContent=t("err");return;}
+    var sel=document.getElementById("f-subject"),subj=sel.options[sel.selectedIndex].textContent;
+    var msg=document.getElementById("f-msg").value.trim();
+    var body=msg+"\n\n— "+t("mailfrom")+" : "+n+" <"+em+">";
+    window.location.href="mailto:artiste@rajahammoud.com?subject="+encodeURIComponent(subj+" — rajahammoud.com")+"&body="+encodeURIComponent(body);
     out.className="msg-ok";out.textContent=t("ok");
   });
 
