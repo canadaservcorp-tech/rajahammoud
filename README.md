@@ -12,6 +12,7 @@ Site statique bilingue (FR/EN) de l'artiste peintre Dr Raja Hammoud.
 2. Ajouter une ligne dans `works.js` :
    `{"id":"wXXX","s":"nouveaute","t":"Titre","m":"Acrylique sur toile","z":"24 × 30 po","y":"2026","st":"","w":448,"h":560,"c":"#888888"}`
    - `st` : "" (disponible), "vendu" ou "collection"
+   - `s` : thème. `"douleur_et_espoir"` = exposition « Douleur et espoir » (Gaza et Liban) ; l'onglet apparaît, à côté de Nouveautés, dès qu'une œuvre y est ajoutée.
 
 ## Déploiement
 Netlify ou GitHub Pages, puis pointer le domaine rajahammoud.com (HTTPS automatique).
