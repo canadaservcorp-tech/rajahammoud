@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Local / secrets
+.env
+.env.*
+*.log
+
+# Hosting tool folders
+.netlify/
+node_modules/
+
+# Raw full-size photos (keep originals off GitHub; commit web-optimized copies only)
+originals/
+
+# Single-file preview build (regenerate with scripts/build_preview.py)
+preview.html
+img/mini/
