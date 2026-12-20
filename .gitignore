@@ -20,3 +20,8 @@ originals/
 # Single-file preview build (regenerate with scripts/build_preview.py)
 preview.html
 img/mini/
+
+# Hygiene & secrets (GITHUB-RULES.md)
+!.env.example
+__pycache__/
+*.pyc
