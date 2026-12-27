@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Questionnaire pour Raja Hammoud</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--card:#fffdf9;--ink:#2b211b;--soft:#6b5949;--red:#c23a28;--line:rgba(43,33,27,.18);--ok:#1f7a73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Jost",system-ui,sans-serif;padding-bottom:110px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px}
+header{padding:38px 0 10px}
+.sig{font:400 46px/1 "Allura",cursive}
+.po{display:none}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:40px;margin:14px 0 12px}
+h2{font-size:34px;margin:52px 0 6px}
+#n{white-space:nowrap}h3{font-size:25px;margin:0 0 6px}
+p{margin:0 0 12px}.soft{color:var(--soft)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0;break-inside:avoid}
+.pics{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 14px}
+.pics figure{margin:0;flex:1 1 150px;max-width:330px}
+.pics img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;object-position:left;border-radius:6px}
+.pics figcaption{font-size:16px;color:var(--soft);margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+label.f{display:block;font-size:16px;font-weight:500}
+input[type=text],input[type=url],select,textarea{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #9b8a78;border-radius:7px;padding:10px 12px;margin-top:4px}
+textarea{min-height:92px;resize:vertical}
+:is(input,select,textarea,button,a):focus-visible{outline:3px solid #3f6fb8;outline-offset:2px}
+.opt{display:flex;gap:11px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.opt input{width:21px;height:21px;margin:3px 0 0;flex:none;accent-color:var(--red)}
+.note{margin-top:10px}
+a{color:var(--red)}
+button{font:600 17px/1.2 "Jost",sans-serif;border-radius:8px;padding:14px 18px;cursor:pointer;border:1px solid var(--ink);background:transparent;color:var(--ink)}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#msg{color:var(--ok);font-weight:600;min-height:28px}
+#out{min-height:220px;font-size:16px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}h1{font-size:33px}h2{font-size:29px}.pics figure{flex-basis:130px}}
+@page{size:letter;margin:12mm}@media print{body{background:#fff;font-size:10pt;line-height:1.35;padding:0}.wrap{max-width:none;padding:0}header{padding:0}.sig{font-size:26pt}h1{font-size:20pt;margin:4px 0}.bar,#envoi,.screen,select{display:none}.po{display:block;font-weight:400;padding-top:8px}.q{padding:9px 12px;margin:7px 0}h2{font-size:17pt;margin:12px 0 2px;break-after:avoid}h3{font-size:13pt;margin:0}p{margin:0 0 4px}.pics{margin:4px 0;align-items:flex-start}.pics figure{flex:0 1 auto}.pics img{width:auto;max-width:100%;height:92px}.pics figcaption,label.f{font-size:9pt}.grid{gap:4px 14px}input[type=text]{height:26px;padding:0}.opt{padding:2px 0}.opt input{width:13px;height:13px;margin-top:1px}textarea{min-height:0;height:44px}textarea::placeholder{color:transparent}.note{margin-top:4px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="sig">Raja Hammoud</div>
+<h1>Vos réponses pour compléter votre site</h1>
+<p>Répondez seulement à ce que vous voulez. Une case vide veut dire « rien à changer » ou « je ne sais pas ».</p>
+<p class="soft screen">Vos réponses restent enregistrées sur cet appareil : vous pouvez arrêter et revenir plus tard, sur le même appareil. À la fin, touchez « Envoyer ».</p>
+</header>
+<main id="form"></main>
+<section id="envoi">
+<h2>4. Envoyer</h2>
+<p id="how">Touchez le bouton, puis choisissez Hicham dans WhatsApp, vos messages ou votre courriel.</p>
+<div class="btns"><button class="main" id="b-share" type="button">Envoyer mes réponses</button><button id="b-copy" type="button">Copier le texte</button><button id="b-dl" type="button">Télécharger</button></div>
+<p id="msg" role="status"></p>
+<label class="f">Vos réponses, telles qu'elles seront envoyées<textarea id="out" readonly></textarea></label>
+</section>
+</div>
+<div class="bar"><div class="wrap"><span id="n">0 réponse</span><button class="main" id="b-go" type="button">Envoyer</button></div></div>
+<script>
+const S='../img/full/',Q='img/';
+const ST=['','Disponible','Vendue','Collection privée','Ne pas afficher sur le site'];
+const det=(id,t,known)=>({k:id,t:known?`« ${t} »`:t,p:known?'Ce titre vient du nom de la photo. Est-il exact ?':'Cette toile est affichée « Sans titre ».',pics:[[S+id+'.webp','']],
+ f:[['titre','Titre'+(known?' (si différent)':'')],['tech','Technique (ex. : acrylique sur toile)'],['format','Format en pouces, hauteur × largeur'],['annee','Année'],['statut','Statut',ST]]});
+const same=['La photo du site est la bonne','Mettre l\'autre photo','Ce sont deux toiles différentes : montrer les deux'];
+const sect=[
+['1. Sept toiles sans détails','Nous les avons trouvées sur votre disque et ajoutées au site. Il manque leurs informations.',[
+ det('w226','Ma bichette',1),det('w227','Pause journalière',1),det('w228','La femme à la tresse',0),det('w229','Les fleurs rouges et grises',0),det('w232','Le vase bleu',0),det('w233','Pour toi',1),det('w234','Le paysage vert',0)]],
+['2. Nos doutes','Votre ancien site donnait parfois deux informations différentes, ou deux photos qui se ressemblent.',[
+ {k:'je-t-attends',t:'« Je t\'attends »',p:'Est-ce la même toile, retravaillée ?',pics:[[S+'w068.webp','Sur le site'],[Q+'jetattends.webp','Autre photo']],o:same},
+ {k:'au-revoir',t:'« Au revoir »',p:'Est-ce la même toile, retravaillée ?',pics:[[S+'w152.webp','Sur le site'],[Q+'aurevoir.webp','Autre photo']],o:same},
+ {k:'blandice',t:'« Blandice »',p:'Le visage est différent. Est-ce la même toile ?',pics:[[S+'w223.webp','Sur le site'],[Q+'blandice.webp','Autre photo']],o:same},
+ {k:'livre-ouvert',t:'« Livre ouvert », « Ma vie », « La marche de ma vie »',p:'Est-ce une seule toile retravaillée, ou plusieurs ?',pics:[[S+'w217.webp','Livre ouvert, 2014 (sur le site)'],[Q+'mavie.webp','Ma vie, 2012'],[Q+'marche.webp','La marche de ma vie, 2010']],o:['Une seule toile : garder « Livre ouvert »','Plusieurs toiles : montrer les trois']},
+ {k:'nostalgie',t:'« Nostalgie »',p:'Votre ancien site avait deux fiches : 20 × 20 po, 2015, et 30 × 30 po, 2012.',pics:[[S+'w212.webp','Sur le site (20 × 20 po, 2015)'],[Q+'nostalgie.webp','Autre photo (30 × 30 po, 2012)']],o:['Une seule toile : 20 × 20 po, 2015','Une seule toile : 30 × 30 po, 2012','Deux toiles différentes : montrer les deux']},
+ {k:'megantique',t:'« Mégantique » (triptyque)',p:'Les trois panneaux sont séparés sur le site. Voulez-vous une seule fiche avec les trois ensemble ? Votre ancien site disait 2013 et 2014 : quelle est la bonne année ?',pics:[[S+'w133.webp','Panneau 1'],[S+'w134.webp','Panneau 2'],[S+'w135.webp','Panneau 3']],o:['Les trois ensemble','Les laisser séparés'],f:[['annee','Année']]},
+ {k:'brume',t:'« Brume sur le lac » ou « Matin doré » ?',p:'La même toile avait deux titres et deux dates.',pics:[[S+'w101.webp','Sur le site : Brume sur le lac, 2017']],o:['Brume sur le lac, 2017','Matin doré, 2006']},
+ {k:'libellule',t:'« Libellule » ou « Rêverie » ?',p:'La même toile avait deux titres.',pics:[[S+'w091.webp','Sur le site : Libellule']],o:['Libellule','Rêverie']},
+ {k:'chemins',t:'« Chemins de la vie »',p:'Quel format et quelle année ?',pics:[[S+'w213.webp','Sur le site : 24 × 48 po, 2012']],o:['24 × 48 po, 2012','24 × 60 po, 2014']},
+ {k:'oceane',t:'« Océane » (diptyque)',p:'Quelle année ? Les deux panneaux sont-ils en collection privée ?',pics:[[S+'w216.webp','Sur le site : 2006, collection privée']],o:['2006','2012'],f:[['statut','Statut des deux panneaux',ST]]},
+ {k:'jardin-secret',t:'« Jardin secret »',p:'Quel format ? Est-elle bien en collection privée ?',pics:[[S+'w044.webp','Sur le site : 24 × 30 po, collection privée']],o:['24 × 30 po','16 × 20 po'],f:[['statut','Statut',ST]]},
+ {k:'memoire-errante',t:'« Mémoire errante »',p:'Quel format ? Est-elle bien en collection privée ?',pics:[[S+'w045.webp','Sur le site : 30 × 24 po, collection privée']],o:['30 × 24 po','30 × 20 po'],f:[['statut','Statut',ST]]},
+ {k:'deferlement',t:'« Déferlement »',p:'Est-elle bien vendue ?',pics:[[S+'w169.webp','Sur le site : vendue']],f:[['statut','Statut',ST]]}]],
+['3. Vos commentaires, page par page','Pour chaque page : une correction, un ajout, une toile à enlever ou à déplacer. Le site s\'ouvre dans un autre onglet.',[
+ {k:'accueil',t:'Accueil',l:'',c:1,pl:'Le texte, les toiles choisies, les taches de peinture…'},
+ {k:'couleurs',t:'Couleurs et apparence générale',c:1},
+ {k:'evenement',t:'Prochain événement',l:'#evenement',c:1,pl:'Titre, date, lieu, lien'},
+ {k:'g-nouveautes',t:'Galerie : Nouveautés',l:'#galerie',c:1,pl:'Avez-vous des toiles récentes à ajouter ?'},
+ ...[['rythme','Rythme et musique'],['jardin','Jardin fleuri'],['carnet','Carnet de voyage'],['paysage','Paysage'],['fantaisie','Fantaisie'],['portraits','Portraits'],['diptyques','Diptyques'],['classique','Classique']].map(([k,t])=>({k:'g-'+k,t:'Galerie : '+t,l:'#galerie',c:1})),
+ {k:'douleur',t:'Nouvelle section : « Douleur et espoir » (Gaza et Liban)',p:'Quel texte et quelles toiles voulez-vous y mettre ? Les photos s\'envoient à part.',c:1},
+ {k:'prix',t:'Prix des toiles',o:['Ne pas afficher les prix','Afficher les prix','Afficher « Prix sur demande »'],c:1},
+ {k:'artiste',t:'L\'artiste (vie et carrière)',l:'#atelier',c:1},
+ {k:'expositions',t:'Expositions et activités',l:'#expositions',p:'Une activité manque ? Écrivez le nom, l\'année et le lieu.',c:1},
+ {k:'presse',t:'Presse',l:'#presse',p:'Un article manque ? Collez le lien ou écrivez le journal et la date.',c:1},
+ {k:'ont-dit',t:'Ils ont dit',l:'#temoignages',p:'Cette section attend de vrais commentaires, avec l\'accord de leurs auteurs.',o:['La garder : j\'écris les commentaires ici','L\'enlever du site'],c:1,pl:'Commentaire et nom de la personne'},
+ {k:'contact',t:'Contact et réseaux sociaux',l:'#contact',f:[['instagram','Lien ou nom Instagram'],['facebook','Lien ou nom Facebook']],o:['Mettre ces liens sur le site','Ne pas mettre de lien Instagram ni Facebook'],c:1},
+ {k:'anglais',t:'Version anglaise',p:'Le bouton EN est en haut du site.',l:'',c:1},
+ {k:'autre',t:'Autre chose ?',p:'Une toile oubliée, une idée, une correction.',c:1}]]];
+const E=(t,a={},...c)=>{const e=document.createElement(t);for(const k in a)k==='text'?e.textContent=a[k]:e.setAttribute(k,a[k]);e.append(...c);return e};
+const root=document.getElementById('form'),items=[];
+for(const [h,d,qs] of sect){
+ root.append(E('h2',{text:h}),E('p',{class:'soft',text:d}));
+ for(const q of qs){
+  const b=E('section',{class:'q'},E('h3',{text:q.t}));items.push(q);
+  if(q.p)b.append(E('p',{text:q.p}));
+  if('l' in q)b.append(E('p',{class:'screen'},E('a',{href:'../'+q.l,target:'_blank',rel:'noopener',text:'Voir cette page'})));
+  if(q.pics)b.append(E('div',{class:'pics'},...q.pics.map(([s,c])=>E('figure',{},E('img',{src:s,alt:c||q.t}),E('figcaption',{text:c})))));
+  if(q.o){const g=E('div',{role:'radiogroup','aria-label':q.t});q.o.forEach(o=>g.append(E('label',{class:'opt'},E('input',{type:'radio',name:q.k+'|choix',value:o}),E('span',{text:o}))));b.append(g)}
+  if(q.f)b.append(E('div',{class:'grid'},...q.f.map(([k,l,o])=>E('label',{class:'f'},l,o?E('span',{class:'po','aria-hidden':'true',text:o.slice(1).map(v=>'☐ '+v).join('   ')}):'',o?E('select',{name:q.k+'|'+k},...o.map(v=>E('option',{value:v,text:v||'Choisir…'}))):E('input',{type:'text',name:q.k+'|'+k,autocomplete:'off'})))));
+  const ta=E('textarea',{name:q.k+'|note'});if(q.pl)ta.placeholder=q.pl;
+  b.append(E('label',{class:'f note'},q.c?'Commentaire ou ajout':'Autre précision',ta));
+  root.append(b)}}
+const F=[...root.querySelectorAll('input,select,textarea')],KEY='raja-questionnaire';
+const val=n=>{const e=F.filter(x=>x.name===n);return e[0]&&e[0].type==='radio'?(e.find(x=>x.checked)||{value:''}).value:e[0]?e[0].value.trim():''};
+function text(){let o=['RÉPONSES DE RAJA HAMMOUD, '+new Date().toLocaleDateString('fr-CA')],n=0;
+ for(const [h,,qs] of sect){let s=[];for(const q of qs){const L=[];
+   if(q.o&&val(q.k+'|choix'))L.push('Choix : '+val(q.k+'|choix'));
+   (q.f||[]).forEach(([k,l])=>{const v=val(q.k+'|'+k);if(v)L.push(l.replace(/ \(.*/,'')+' : '+v)});
+   const c=val(q.k+'|note');if(c)L.push('Commentaire : '+c);
+   if(L.length){n++;s.push(`[${q.k}] ${q.t}\n`+L.map(x=>'  '+x).join('\n'))}}
+  if(s.length)o.push('\n== '+h+' ==',...s)}
+ return [n,n?o.join('\n'):'']}
+const out=document.getElementById('out'),msg=document.getElementById('msg');
+function refresh(){const [n,t]=text();out.value=t;document.getElementById('n').textContent=n+(n>1?' réponses':' réponse')}
+function save(){const d={};F.forEach(e=>{const v=val(e.name);if(v)d[e.name]=v});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}refresh()}
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');F.forEach(e=>{if(e.name in d)e.type==='radio'?e.checked=e.value===d[e.name]:e.value=d[e.name]})}catch(e){}
+refresh();root.addEventListener('input',save);
+let last;root.addEventListener('pointerdown',e=>{const r=e.target.closest('.opt')?.querySelector('input');last=r&&r.checked?r:null});root.addEventListener('click',e=>{if(e.target.type==='radio'&&e.target===last){e.target.checked=false;last=null;save()}});
+const need=()=>{const t=text()[1];if(!t)msg.textContent='Aucune réponse pour le moment.';return t};
+async function copy(){const t=need();if(!t)return;try{await navigator.clipboard.writeText(t)}catch(e){out.focus();out.select();document.execCommand('copy')}msg.textContent='Texte copié. Collez-le dans un message à Hicham.'}
+document.getElementById('b-copy').onclick=copy;
+if(!navigator.share){document.getElementById('b-share').hidden=true;document.getElementById('b-copy').className='main';document.getElementById('how').textContent='Copiez le texte, puis collez-le dans un message à Hicham.'}
+document.getElementById('b-share').onclick=async()=>{const t=need();if(!t)return;try{await navigator.share({title:'Réponses de Raja Hammoud',text:t});msg.textContent='Merci !'}catch(e){if(e.name!=='AbortError')copy()}};
+document.getElementById('b-dl').onclick=()=>{const t=need();if(!t)return;const a=E('a',{href:URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/plain;charset=utf-8'})),download:'reponses-raja-hammoud.txt'});a.click();msg.textContent='Fichier téléchargé.'};
+document.getElementById('b-go').onclick=()=>document.getElementById('envoi').scrollIntoView();
+</script>
+</body>
+</html>
