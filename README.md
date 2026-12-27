@@ -3,7 +3,7 @@
 Site statique bilingue (FR/EN) de l'artiste peintre Dr Raja Hammoud.
 
 - `index.html` : mise en page, styles et scripts
-- `works.js` : catalogue des 209 œuvres (titre, technique, format, année, statut, thème), repris de l'ancien site
+- `works.js` : catalogue des 224 œuvres (titre, technique, format, année, statut, thème), repris de l'ancien site
 - `img/thumb/` : vignettes WebP (560 px)
 - `img/full/` : images WebP pour l'affichage en grand (1400 px)
 
