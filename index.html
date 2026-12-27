@@ -684,8 +684,8 @@ footer .credit a{color:var(--red);text-decoration:none;border-bottom:1px solid c
     document.getElementById("lb-img").alt=w.t;
     document.getElementById("lb-theme").textContent=themeName(w.s);
     document.getElementById("lb-title").textContent=w.t;
-    document.getElementById("lb-tech").textContent=techEn(w.m);
-    document.getElementById("lb-size").textContent=sizeTxt(w.z);
+    document.getElementById("lb-tech").textContent=techEn(w.m)||"—";
+    document.getElementById("lb-size").textContent=sizeTxt(w.z)||"—";
     document.getElementById("lb-year").textContent=w.y||"—";
     document.getElementById("lb-status").textContent=statusTxt(w.st);
     document.getElementById("lb-ask").hidden=w.st==="vendu"||w.st==="collection";
